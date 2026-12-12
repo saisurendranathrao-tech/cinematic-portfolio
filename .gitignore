@@ -7,10 +7,21 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+dist-ssr/
+
+# Environment variables and sensitive files
+.env
+.env.*
+!.env.example
 *.local
+
+# Vercel
+.vercel/
 
 # Editor directories and files
 .vscode/*

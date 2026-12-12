@@ -1,0 +1,583 @@
+/* ========================================
+   PHASE 10.5
+   RESPONSIVE DESIGN SYSTEM
+======================================== */
+
+:root {
+  --responsive-padding: clamp(20px, 8vw, 150px);
+
+  --responsive-section-space:
+    clamp(65px, 10vw, 150px);
+
+  --responsive-heading:
+    clamp(36px, 7vw, 110px);
+
+  --responsive-body:
+    clamp(14px, 1.2vw, 17px);
+}
+
+/* ========================================
+   GLOBAL RESPONSIVE SETTINGS
+======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 0;
+}
+
+body {
+  overflow-x: clip;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+section {
+  scroll-margin-top: 100px;
+}
+
+/* ========================================
+   RESPONSIVE STORY SECTIONS
+======================================== */
+
+.story-section {
+  padding-left: var(--responsive-padding);
+  padding-right: var(--responsive-padding);
+}
+
+.story-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.story-content h2 {
+  font-size: var(--responsive-heading);
+  overflow-wrap: break-word;
+}
+
+.story-content p {
+  font-size: var(--responsive-body);
+  line-height: 1.8;
+}
+
+/* ========================================
+   LARGE DESKTOP SCREENS
+======================================== */
+
+@media (min-width: 1600px) {
+
+  .contact-container,
+  .footer-container {
+    max-width: 1500px;
+  }
+
+  .transition-chapter {
+    max-width: 1500px;
+  }
+
+  .contact-dashboard {
+    gap: 40px;
+  }
+}
+
+/* ========================================
+   TABLETS AND SMALL LAPTOPS
+======================================== */
+
+@media (max-width: 1024px) {
+
+  :root {
+    --responsive-padding: 6vw;
+  }
+
+  .story-section {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+
+  .story-content {
+    width: 100%;
+  }
+
+  .contact-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-information {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .transition-chapter {
+    width: 88%;
+  }
+
+  .premium-glass-wrapper {
+    min-width: 0;
+  }
+
+  .premium-glass-card {
+    max-width: 100%;
+  }
+}
+
+/* ========================================
+   SMARTPHONE LAYOUT
+======================================== */
+
+@media (max-width: 768px) {
+
+  :root {
+    --responsive-padding: 6vw;
+
+    --responsive-heading:
+      clamp(32px, 9vw, 65px);
+  }
+
+  /* GENERAL SECTIONS */
+
+  .story-section {
+    min-height: auto;
+
+    padding-top: 80px;
+    padding-bottom: 80px;
+
+    align-items: center;
+  }
+
+  .story-content {
+    width: 100%;
+    max-width: 100%;
+
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .story-content h2 {
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+  }
+
+  .story-content p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* HERO SECTION */
+
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero h1 {
+    font-size: clamp(45px, 13vw, 100px);
+
+    line-height: 0.95;
+
+    letter-spacing: -0.06em;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 15px;
+  }
+
+  .hero-actions .magnetic-wrapper {
+    max-width: 100%;
+  }
+
+  .hero-actions .magnetic-button {
+    max-width: 100%;
+  }
+
+  /* CHAPTER TRANSITIONS */
+
+  .transition-chapter {
+    width: 88%;
+
+    gap: 10px;
+
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .transition-chapter-title {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .transition-chapter-number {
+    font-size: 10px;
+  }
+
+  .transition-chapter-status {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  /* CINEMATIC TYPOGRAPHY */
+
+  .typography-divider {
+    padding-top: 65px;
+    padding-bottom: 65px;
+
+    overflow: hidden;
+  }
+
+  .kinetic-text {
+    font-size: clamp(40px, 13vw, 100px);
+
+    transform: none !important;
+  }
+
+  .cinematic-marquee {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  /* GLASS CARDS */
+
+  .premium-glass-wrapper {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .premium-glass-card {
+    width: 100%;
+
+    transform: none !important;
+  }
+
+  .premium-card-content {
+    min-width: 0;
+  }
+
+  /* CONTACT SECTION */
+
+  .contact-section {
+    padding: 70px 6% 45px;
+  }
+
+  .contact-dashboard {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+  .contact-heading h2 {
+    font-size: clamp(35px, 9vw, 65px);
+  }
+
+  .contact-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-email-address {
+    overflow-wrap: anywhere;
+  }
+
+  /* FOOTER */
+
+  .cinematic-footer {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .footer-statement {
+    padding: 65px 0;
+  }
+
+  .footer-statement h2 {
+    font-size: clamp(30px, 8vw, 65px);
+  }
+
+  .footer-watermark {
+    font-size: 17vw;
+  }
+}
+
+/* ========================================
+   SMALL SMARTPHONES
+======================================== */
+
+@media (max-width: 400px) {
+
+  :root {
+    --responsive-padding: 5vw;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 12vw, 55px);
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .magnetic-wrapper {
+    width: 100%;
+  }
+
+  .hero-actions .magnetic-button {
+    width: 100%;
+
+    justify-content: center;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .transition-chapter-status {
+    display: none;
+  }
+
+  .contact-availability-card,
+  .contact-email-card,
+  .contact-social-card,
+  .contact-form-card {
+    padding: 18px;
+  }
+
+  .contact-card-header {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .footer-information {
+    gap: 25px 15px;
+  }
+
+  .footer-link-column a {
+    font-size: 12px;
+  }
+
+  .footer-bottom-bar {
+    font-size: 9px;
+  }
+}
+
+/* ========================================
+   MOBILE LANDSCAPE MODE
+======================================== */
+
+@media
+  (max-height: 500px)
+  and (orientation: landscape)
+  and (max-width: 1024px) {
+
+  .hero {
+    min-height: 100svh;
+
+    padding-top: 100px;
+    padding-bottom: 50px;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 8vw, 75px);
+  }
+
+  .story-section {
+    min-height: auto;
+
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  .premium-mobile-menu {
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .device-monitor {
+    display: none;
+  }
+}
+
+/* ========================================
+   SMARTPHONE SAFE AREAS
+======================================== */
+
+@supports (padding: env(safe-area-inset-bottom)) {
+
+  .cinematic-footer {
+    padding-bottom: max(
+      25px,
+      env(safe-area-inset-bottom)
+    );
+  }
+
+  .premium-mobile-menu {
+    padding-bottom: max(
+      25px,
+      env(safe-area-inset-bottom)
+    );
+  }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .kinetic-text,
+  .premium-glass-card,
+  .magnetic-button {
+    transform: none !important;
+  }
+
+  .animated-gradient-text,
+  .contact-signal span,
+  .footer-status-dot {
+    animation: none !important;
+  }
+}
+/* ========================================
+   PHASE 10.6
+   ADAPTIVE SCROLLING SYSTEM
+======================================== */
+
+html {
+  scroll-padding-top: 100px;
+}
+
+/* LENIS CORE BEHAVIOR */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* DESKTOP SMOOTH SCROLLING */
+
+html[data-scroll-mode="smooth"] {
+  scroll-behavior: auto;
+}
+
+/* NATIVE SCROLLING */
+
+html[data-scroll-mode="native"] {
+  scroll-behavior: auto !important;
+}
+
+/* TOUCHSCREEN SCROLLING */
+
+@media (hover: none), (pointer: coarse) {
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    overscroll-behavior-x: none;
+  }
+
+  .scene {
+    pointer-events: none;
+  }
+
+  .premium-mobile-menu {
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    max-height: 100dvh;
+  }
+}
+
+/* MOBILE SCROLL PERFORMANCE */
+
+@media (max-width: 768px) {
+
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  .story-section {
+    scroll-margin-top: 20px;
+  }
+
+  .premium-glass-card {
+    will-change: auto;
+  }
+
+  .kinetic-text {
+    will-change: auto;
+  }
+
+  .magnetic-button {
+    will-change: auto;
+  }
+
+  .marquee-track {
+    will-change: auto;
+  }
+}
+
+/* LOW QUALITY PERFORMANCE */
+
+html[data-quality="low"] .premium-glass-card {
+  backdrop-filter: none !important;
+
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-quality="low"] .premium-navbar {
+  backdrop-filter: none !important;
+
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-quality="low"] .marquee-track {
+  animation: none !important;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}

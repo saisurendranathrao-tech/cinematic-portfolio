@@ -1,116 +1,217 @@
+import { useEffect, lazy } from "react";
+import WebGLBoundary from "./components/WebGLBoundary";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Scene from "./components/Scene";
-import SmoothScroll from "./components/SmoothScroll";
+import Scene from "./components/scene";
+import SmoothScroll from "./components/smoothscroll";
 import ScrollProgress from "./components/ScrollProgress";
+import CustomCursor from "./components/CustomCursor";
+import Preloader from "./components/Preloader";
+import Footer from "./components/Footer";
+import LazySection from "./components/LazySection.jsx";
+import DeviceMonitor from "./components/DeviceMonitor";
+import TypographyDivider from "./components/TypographyDivider";
+import SectionTransition from "./components/SectionTransition";
+
+import usePageVisibility from "./hooks/usePageVisibility";
+import useDeviceCapabilities from "./hooks/useDeviceCapabilities";
+
+import About from "./sections/About";
+import Skills from "./sections/Skills";
 
 import "./App.css";
+import "./responsive.css";
+
+// LAZY LOADED SECTIONS
+
+const MERA = lazy(() => import("./sections/MERA"));
+const Nexus = lazy(() => import("./sections/Nexus"));
+const Contact = lazy(() => import("./sections/Contact"));
 
 export default function App() {
+
+  const device = useDeviceCapabilities();
+  const isVisible = usePageVisibility();
+
+  // DEVICE QUALITY MANAGEMENT
+
+  useEffect(() => {
+
+    const root = document.documentElement;
+
+    root.dataset.quality = device.quality;
+
+    root.classList.toggle(
+      "device-touch",
+      !device.supportsHover
+    );
+
+    return () => {
+      delete root.dataset.quality;
+      root.classList.remove("device-touch");
+    };
+
+  }, [device.quality, device.supportsHover]);
+
+  // ANIMATION LIFECYCLE MANAGEMENT
+
+  useEffect(() => {
+
+    const root = document.documentElement;
+
+    root.classList.toggle(
+      "page-hidden",
+      !isVisible
+    );
+
+    return () => {
+      root.classList.remove("page-hidden");
+    };
+
+  }, [isVisible]);
+
   return (
     <>
-      <SmoothScroll />
+
+      {/* GLOBAL COMPONENTS */}
+
+      <Preloader />
+
+      {device.settings.customCursor && (
+        <CustomCursor />
+      )}
+
+      <SmoothScroll
+        enabled={
+          !device.isMobile &&
+          !device.isTouch &&
+          !device.reducedMotion &&
+          device.quality !== "low"
+        }
+      />
 
       <ScrollProgress />
 
       <Navbar />
 
-      <Scene />
+      {/* CINEMATIC 3D UNIVERSE */}
+
+     <WebGLBoundary>
+  <Scene
+    quality={device.quality}
+    settings={device.settings}
+    reducedMotion={device.reducedMotion}
+  />
+</WebGLBoundary>
+
+      {/* MAIN PORTFOLIO */}
 
       <main id="story">
+
+        {/* HERO SECTION */}
+
         <Hero />
 
-        <section
-          id="about"
-          className="story-section align-right"
+        {/* ABOUT SECTION */}
+
+        <SectionTransition
+          chapter="02"
+          title="THE CREATOR"
+          color="#00d9ff"
         >
-          <div className="story-content">
-            <span className="chapter-number">
-              02 / THE CREATOR
-            </span>
+          <About />
+        </SectionTransition>
 
-            <h2>
-              Curiosity.
-              <br />
-              Creativity.
-              <br />
-              <span>Technology.</span>
-            </h2>
+        {/* SKILLS SECTION */}
 
-            <p>
-              Exploring the intersection of software,
-              artificial intelligence and digital
-              experiences.
-            </p>
-          </div>
-        </section>
-
-        <section
-          id="skills"
-          className="story-section align-left"
+        <SectionTransition
+          chapter="03"
+          title="TECHNICAL INTELLIGENCE"
+          color="#a855f7"
         >
-          <div className="story-content">
-            <span className="chapter-number">
-              03 / CAPABILITIES
-            </span>
+          <Skills />
+        </SectionTransition>
 
-            <h2>
-              Ideas into
-              <br />
-              <span>Reality.</span>
-            </h2>
+        {/* TYPOGRAPHY TRANSITION */}
 
-            <p>
-              Programming, intelligent systems,
-              automation and creative development.
-            </p>
-          </div>
-        </section>
+        <TypographyDivider
+          label="FROM IDEAS TO REALITY"
+          firstLine="IMAGINE."
+          secondLine="CREATE."
+          marqueeText="INTELLIGENCE × AUTOMATION × INNOVATION"
+          variant="blue"
+        />
 
-        <section
-          id="projects"
-          className="story-section align-right"
+        {/* MERA PROJECT */}
+
+        <SectionTransition
+          chapter="04"
+          title="ARTIFICIAL INTELLIGENCE"
+          color="#00d9ff"
         >
-          <div className="story-content">
-            <span className="chapter-number">
-              04 / SELECTED WORK
-            </span>
+          <LazySection
+            label="INITIALIZING MERA AI"
+            minHeight={850}
+            rootMargin="800px"
+          >
+            <MERA />
+          </LazySection>
+        </SectionTransition>
 
-            <h2>
-              Engineering
-              <br />
-              <span>Intelligence.</span>
-            </h2>
+        {/* MERA NEXUS PROJECT */}
 
-            <p>
-              Discover MERA, MERA Nexus and my
-              journey of building intelligent
-              digital systems.
-            </p>
-          </div>
-        </section>
-
-        <section
-          id="contact"
-          className="story-section align-left"
+        <SectionTransition
+          chapter="05"
+          title="CONNECTED INTELLIGENCE"
+          color="#00ffc8"
         >
-          <div className="story-content">
-            <span className="chapter-number">
-              05 / THE NEXT CHAPTER
-            </span>
+          <LazySection
+            label="ESTABLISHING NEXUS CONNECTION"
+            minHeight={1000}
+            rootMargin="800px"
+          >
+            <Nexus />
+          </LazySection>
+        </SectionTransition>
 
-            <h2>
-              Let's build
-              <br />
-              <span>Something.</span>
-            </h2>
+        {/* TYPOGRAPHY TRANSITION */}
 
-            <p>
-              Great ideas begin with a conversation.
-            </p>
-          </div>
-        </section>
+        <TypographyDivider
+          label="THE FUTURE IS CONNECTED"
+          firstLine="THINK."
+          secondLine="BEYOND."
+          marqueeText="BUILD × CONNECT × EVOLVE"
+          variant="green"
+        />
+
+        {/* CONTACT SECTION */}
+
+        <SectionTransition
+          chapter="06"
+          title="THE NEXT CHAPTER"
+          color="#a855f7"
+        >
+          <LazySection
+            label="INITIALIZING COMMUNICATION"
+            minHeight={700}
+            rootMargin="600px"
+          >
+            <Contact />
+          </LazySection>
+        </SectionTransition>
+
       </main>
+
+      {/* CINEMATIC FOOTER */}
+
+      <Footer />
+
+      {/* DEVELOPMENT PERFORMANCE MONITOR */}
+
+      {import.meta.env.DEV && (
+        <DeviceMonitor device={device} />
+      )}
+
     </>
   );
 }
