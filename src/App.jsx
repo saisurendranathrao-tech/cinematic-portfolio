@@ -1,10 +1,10 @@
 import { useEffect, lazy } from "react";
 import WebGLBoundary from "./components/WebGLBoundary";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
+import Navbar from "./components/navbar";
+import Hero from "./components/hero";
 import Scene from "./components/scene";
 import SmoothScroll from "./components/smoothscroll";
-import ScrollProgress from "./components/ScrollProgress";
+import ScrollProgress from "./components/scrollprogress";
 import CustomCursor from "./components/CustomCursor";
 import Preloader from "./components/Preloader";
 import Footer from "./components/Footer";
